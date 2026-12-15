@@ -320,7 +320,7 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
           <div class="case">
             <div><h4>Problem</h4><p>Decisions are only as good as the data behind them, and raw data is rarely clean. Daily prices for thinly traded penny stocks are a good example: records arrive with missing prices, impossible values (a day’s high below its low), duplicates, numbers sent as text, and stale entries from earlier days. Loading that as-is produces reports nobody should trust. Quietly deleting the bad rows is no better, because it hides how incomplete the data is.</p></div>
             <div><h4>Result</h4><p>A pipeline that checks about 17,000 records every trading day and is upfront about its data. Its first live runs surfaced three real problems: a software version the cloud warehouse didn’t support, a connection conflict, and over 10,000 penny stocks missing their company details. I traced each to its cause and fixed it. Anyone using the results can see exactly how complete and trustworthy each day’s data is before relying on it.</p></div>
-            <div class="wide"><h4>What I built</h4><p>An automated pipeline that runs every weekday morning without anyone touching it. It:</p>
+            <div class="wide"><h4>What I built</h4><p>An automated pipeline that runs every weekday without anyone touching it. It:</p>
               <ul>
                 <li><strong>Collects</strong> the previous day’s prices for every US stock, including over-the-counter penny stocks, from a public market-data API. It retries through outages and automatically fills in any day a previous run missed.</li>
                 <li><strong>Keeps the raw data</strong> exactly as it arrived, so any day can be re-checked or reprocessed later.</li>
