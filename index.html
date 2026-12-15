@@ -13,86 +13,92 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-/* ===== Colors: edit here to change the whole site ===== */
+/* Direction: "The Manual". Jonathan is the person who reads the manual, then
+   helps everyone else. Warm printed paper, one ink, one spot colour (rust),
+   hairline rules instead of cards, and mono only for data, measurements and code. */
+
+/* ===== Tokens: edit here to change the whole site ===== */
 :root{
-  --paper:#F6F7F9;
-  --surface:#FFFFFF;
-  --ink:#1B2631;
-  --muted:#56626F;
-  --line:#D9DEE4;
-  --learn:#A86A12;      /* curriculum track */
-  --learn-soft:#F5E9D6;
-  --build:#28598A;      /* tools track */
-  --build-soft:#DFE9F4;
-  --ops:#4E6B4F;        /* operations track */
-  --ops-soft:#E2EBE0;
-  --focus:#28598A;
-  --wall:#9AA5B1;
-  --bad:#B23B3B;
+  --paper:#F3EFE6;
+  --surface:#FBF9F4;
+  --ink:#1E1B17;
+  --muted:#5E574C;
+  --rule:#D6CFC1;
+  --rule-strong:#B9B0A0;
+  --spot:#A93C19;          /* the one accent: rust, like a second print colour */
+  --spot-soft:#F0DDD2;
+  --wall:#2B2722;
+  --bad:#A93C19;
+  --focus:#A93C19;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
-    --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
-    --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
+    --paper:#171512; --surface:#1F1C18; --ink:#ECE6DA; --muted:#A89F90;
+    --rule:#36312A; --rule-strong:#4A443B; --spot:#E8875F; --spot-soft:#3A251B;
+    --wall:#C9C0B0; --bad:#E8875F; --focus:#E8875F; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
-  --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
-  --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
+  --paper:#171512; --surface:#1F1C18; --ink:#ECE6DA; --muted:#A89F90;
+  --rule:#36312A; --rule-strong:#4A443B; --spot:#E8875F; --spot-soft:#3A251B;
+  --wall:#C9C0B0; --bad:#E8875F; --focus:#E8875F; color-scheme:dark;
 }
 
+/* ===== Base ===== */
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.6 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--rule-strong)}
+a:hover{text-decoration-color:var(--spot)}
+::selection{background:var(--spot);color:var(--paper)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 
-/* Header */
-header.site{background:var(--paper)}
-header.site .wrap{display:flex;justify-content:flex-end;align-items:center;padding-top:2rem;padding-bottom:0}
-.brand{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;text-decoration:none;font-weight:600}
-nav ul{list-style:none;display:flex;gap:2rem;margin:0;padding:0;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+/* ===== Header ===== */
+header.site .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:600;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:1.05rem}
 nav a:hover{color:var(--ink)}
 
-/* Hero */
-.hero{padding:3.5rem 0 4rem}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
-.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em}
-.statement{margin:1.75rem 0 0;padding:0;list-style:none;display:grid;gap:.9rem}
-.statement li{padding-left:1rem;border-left:4px solid;font-size:1.2rem;max-width:34ch}
-.statement .s-learn{border-color:var(--learn)}
-.statement .s-build{border-color:var(--build)}
-.hero p.lede{color:var(--muted);max-width:52ch;margin:1.75rem 0 0}
-.btns{display:flex;gap:.75rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn:hover{opacity:.85}
-.now{margin:1.25rem 0 2rem;padding:.9rem 1.1rem;background:var(--build-soft);border-radius:8px;max-width:52ch;font-size:.975rem;line-height:1.55}
-.now a{color:var(--build);font-weight:600;white-space:nowrap;text-underline-offset:3px}
-.now .now-links{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin-top:.45rem}
+/* ===== Hero ===== */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.75rem,6vw,4.75rem);letter-spacing:-.025em;line-height:1.02}
+.hero .lede{font-size:clamp(1.2rem,1.6vw,1.375rem);line-height:1.5;max-width:38ch;margin:28px 0 0}
+.hero .since{color:var(--muted);margin:16px 0 0;font-size:1.05rem}
+.actions-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-block;padding:14px 24px;border-radius:4px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:1.05rem;font-weight:500;transition:background-color .2s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:color-mix(in srgb,var(--ink) 85%,var(--spot))}
+.btn:active{transform:translateY(1px)}
+.textlink{font-size:1.05rem}
 
-/* Signature: Program the dot puzzle */
-.game{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:0}
-.game h2{font-size:1.25rem;margin:0}
-.game .how{font-size:.875rem;color:var(--muted);margin:.15rem 0 .9rem;line-height:1.45}
-.game .how em{font-family:"Newsreader",Georgia,serif;font-size:1.1em;color:var(--ink)}
-.board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:300px;margin:0 auto .9rem}
-.board .cell{aspect-ratio:1;border-radius:5px;background:var(--paper);display:grid;place-items:center;font-size:1.1rem}
-.board .cell.wall{background:var(--wall)}
-.board .cell.goal{background:var(--learn-soft);color:var(--learn)}
-.board .cell.trail{background:var(--build-soft)}
-.board .cell.win{background:var(--learn);color:var(--surface)}
-.bot{width:68%;height:68%;border-radius:50%;background:var(--build);position:relative;box-shadow:0 0 0 3px var(--surface)}
-.bot::before,.bot::after{content:"";position:absolute;width:20%;height:20%;border-radius:50%;background:var(--surface);top:34%;transition:transform .15s}
+/* ===== Exercise 1: Program the dot ===== */
+.exercise{margin:0;background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:24px}
+.exercise header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:16px}
+.exercise h2{font-size:1.375rem}
+.exercise .tag{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.exercise .how{font-size:1rem;color:var(--muted);margin:0 0 16px;line-height:1.45}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:288px;margin:0 auto 16px}
+.board .cell{aspect-ratio:1;border-radius:2px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;color:var(--spot)}
+.board .cell.wall{background:var(--wall);box-shadow:none}
+.board .cell.goal{background:var(--spot-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--spot) 35%,transparent)}
+.board .cell.trail{background:var(--spot-soft);box-shadow:none}
+.board .cell.win{background:var(--spot);color:var(--paper);box-shadow:none}
+.board .cell svg{width:58%;height:58%}
+.bot{width:66%;height:66%;border-radius:50%;background:var(--ink);position:relative}
+.bot::before,.bot::after{content:"";position:absolute;width:20%;height:20%;border-radius:50%;background:var(--paper);top:34%;transition:transform .15s var(--ease)}
 .bot::before{left:24%}.bot::after{right:24%}
 .bot.U::before,.bot.U::after{transform:translateY(-55%)}
 .bot.D::before,.bot.D::after{transform:translateY(55%)}
@@ -102,97 +108,124 @@ nav a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){
   .bot.bump{animation:shake .3s}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  .bot.happy{animation:hop .5s ease-out 2}
+  .bot.happy{animation:hop .5s var(--ease) 2}
   @keyframes hop{50%{transform:translateY(-18%)}}
 }
-.program{min-height:2.5rem;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border:1.5px dashed var(--line);border-radius:8px;margin-bottom:.6rem}
-.program .empty{font-size:.8rem;color:var(--muted);align-self:center;padding-left:.25rem}
-.chip{width:1.7rem;height:1.7rem;border-radius:5px;background:var(--build-soft);color:var(--build);display:grid;place-items:center;font-weight:600;font-size:.9rem}
-.chip.now{background:var(--build);color:var(--surface)}
-.chip.bad{background:var(--bad);color:var(--surface)}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:5px}
-.actions{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:5px}
-.game button{font:inherit;font-weight:600;font-size:.9rem;padding:.5rem 0;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.game button:hover{border-color:var(--muted)}
-.game button.run{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.game button:disabled{opacity:.45;cursor:default}
-.game .msg{min-height:2.9rem;font-size:.875rem;line-height:1.45;margin:.7rem 0 0}
+.program{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;border:1px dashed var(--rule-strong);border-radius:4px;margin-bottom:12px;font-family:var(--mono);font-size:.85rem}
+.program .empty{color:var(--muted)}
+.chip{width:28px;height:28px;border-radius:2px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule-strong);color:var(--ink);display:grid;place-items:center}
+.chip svg{width:14px;height:14px}
+.chip.now{background:var(--ink);color:var(--paper);box-shadow:none}
+.chip.bad{background:var(--bad);color:var(--paper);box-shadow:none}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.ctrl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.key{font:500 .9rem var(--mono);min-height:44px;border-radius:4px;border:1px solid var(--rule-strong);border-bottom-width:3px;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .08s var(--ease),border-color .15s var(--ease)}
+.key svg{width:16px;height:16px}
+.key:hover{border-color:var(--muted)}
+.key:active{transform:translateY(2px);border-bottom-width:1px;margin-top:2px}
+.key.run{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.key:disabled{opacity:.4;cursor:default;transform:none}
+.screen{font-family:var(--mono);font-size:.85rem;line-height:1.5;min-height:3.9em;margin:16px 0 0;padding:10px 12px;background:var(--paper);border-radius:2px;box-shadow:inset 0 0 0 1px var(--rule)}
+.exercise figcaption{font-size:.95rem;color:var(--muted);margin-top:12px;font-style:italic}
 
-/* Sections */
-section.block{padding:4rem 0;border-top:1px solid var(--line)}
-section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
-.intro{color:var(--muted);max-width:60ch;margin:0 0 2rem}
+/* ===== Sections ===== */
+section.block{padding:96px 0;border-top:1px solid var(--rule)}
+section.block > .wrap > h2{font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.02em}
+.intro{color:var(--muted);max-width:56ch;margin:16px 0 48px}
 
-/* Filters */
-.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
-.filters button{font:inherit;font-size:.9rem;font-weight:500;padding:.45rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* Featured: the pipeline, with live numbers */
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px 48px;align-items:start;padding-bottom:56px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
+.feature h3{font-size:clamp(1.75rem,3vw,2.25rem);letter-spacing:-.015em}
+.feature .one{font-size:1.2rem;margin:16px 0 0;max-width:46ch}
+.feature .links{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:24px}
+.live{background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:20px 24px}
+.live h4{font:500 .8rem var(--mono);color:var(--muted);margin:0 0 4px;letter-spacing:0}
+.live .day{font-size:1.25rem;margin:0 0 12px}
+.live table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.875rem;font-variant-numeric:tabular-nums}
+.live td{padding:8px 0;border-top:1px solid var(--rule)}
+.live td:last-child{text-align:right;font-weight:500}
+.live .note{font-size:.9rem;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.feature details{grid-column:1 / -1}
 
-/* Work list */
-.work{display:grid;gap:.75rem}
-.item.unfinished{display:none !important}
-.item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--build);border-radius:8px}
-.item[data-track="learn"]{border-left-color:var(--learn)}
-.item[data-track="ops"]{border-left-color:var(--ops)}
-.item[hidden]{display:none}
-.item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:start}
-.item summary::-webkit-details-marker{display:none}
-.item summary:hover{background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-radius:0 7px 7px 0}
-.item .result{grid-column:1;margin:.4rem 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
-.item .result a{color:var(--build);text-underline-offset:3px}
-.case li strong{color:var(--ink);font-weight:600}
-.item h3{font-size:1.35rem}
-.item .one{grid-column:1;color:var(--muted);font-size:.975rem;margin:0}
-.tag{grid-row:1;grid-column:2;font-size:.8rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
-.tag.learn{background:var(--learn-soft);color:var(--learn)}
-.tag.build{background:var(--build-soft);color:var(--build)}
-.tag.ops{background:var(--ops-soft);color:var(--ops)}
-.toggle{grid-column:2;grid-row:2;font-size:.85rem;font-weight:500;color:var(--muted);text-align:right}
-.toggle::after{content:"Read case study"}
-.item[open] .toggle::after{content:"Close"}
-.case{border-top:1px solid var(--line);margin:0 1.5rem;padding:1.25rem 0 1.5rem}
-.case > div{max-width:68ch}
-.case > div + div{margin-top:1.15rem}
-.case ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:.95rem}
-.case li + li{margin-top:.3rem}
-.case p + p,.case ul + p{margin-top:.6rem}
-.close-case{display:block;margin-top:1.4rem;font:inherit;font-size:.9rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+/* Entries: manual-style procedures, hairline rules, result set large */
+.entries{list-style:none;margin:0;padding:0}
+.entry{border-bottom:1px solid var(--rule)}
+.entry.unfinished{display:none !important}
+.entry summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 48px;padding:32px 0;align-items:start}
+.entry summary::-webkit-details-marker{display:none}
+.entry h3{font-size:clamp(1.5rem,2.4vw,1.875rem);letter-spacing:-.01em}
+.entry .kind{font-size:1rem;color:var(--muted);margin:4px 0 0}
+.entry .one{margin:12px 0 0;max-width:52ch}
+.entry .result{text-align:right;grid-row:1 / span 2;grid-column:2}
+.entry .result b{display:block;font:500 clamp(1.5rem,2.6vw,2.125rem)/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.entry .result span{display:block;font-size:.95rem;color:var(--muted);margin-top:6px}
+.entry .result .soft{font:400 1.1rem var(--serif);color:var(--muted)}
+.toggle{grid-column:1;display:inline-flex;align-items:center;gap:8px;font-size:1rem;color:var(--spot);margin-top:16px}
+.toggle svg{width:14px;height:14px;transition:transform .25s var(--ease)}
+details[open] > summary .toggle svg{transform:rotate(180deg)}
+.toggle::after{content:"Read the case study"}
+details[open] > summary .toggle::after{content:"Close"}
+.entry summary:hover h3,.feature summary:hover .toggle{color:var(--spot)}
+.feature summary{list-style:none;cursor:pointer;margin-top:8px;display:inline-block}
+.feature summary::-webkit-details-marker{display:none}
+.case{padding:0 0 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;max-width:960px}
+.feature .case{padding-top:24px}
+.case > div{min-width:0}
+.case .wide{grid-column:1 / -1}
+.case h4{font:500 .85rem var(--mono);color:var(--muted);margin:0 0 8px}
+.case p{margin:0;font-size:1.05rem}
+.case p + p,.case ul + p{margin-top:12px}
+.case ul{margin:8px 0 0;padding-left:20px;font-size:1.05rem}
+.case li + li{margin-top:6px}
+.case li strong{font-weight:600}
+.case .links{display:flex;gap:8px 24px;flex-wrap:wrap}
+.close-case{font:inherit;font-size:1rem;padding:8px 16px;border-radius:4px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
 .close-case:hover{border-color:var(--ink)}
-.case h4{margin:0 0 .25rem;font-size:.9rem;font-weight:600}
-.case p{margin:0;font-size:.95rem;color:var(--muted)}
-.case .links{display:flex;gap:1.25rem;flex-wrap:wrap}
-.case .links a{font-weight:600;font-size:.95rem;color:var(--build)}
+.close-case:active{transform:translateY(1px)}
+
+/* About: the origin story */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.about h2{font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.02em;margin-bottom:24px}
+.about p{max-width:52ch;margin:0 0 20px}
+.about p.big{font-size:1.4rem;line-height:1.45}
+.c64{margin:0}
+.c64 .crt{font:400 clamp(.72rem,1.25vw,.9rem)/1.7 var(--mono);background:var(--ink);color:var(--paper);padding:28px;border-radius:4px;white-space:pre;overflow:hidden}
+.c64 .cursor{display:inline-block;width:.62em;height:1.1em;background:var(--spot);vertical-align:-.18em}
+@media (prefers-reduced-motion:no-preference){.c64 .cursor{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
+.c64 figcaption{font-size:.95rem;color:var(--muted);margin-top:12px;font-style:italic}
 
 /* Credentials */
-.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
-.creds h3{font-size:1.25rem;margin-bottom:.75rem}
-.creds ul{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
-.creds li{padding-bottom:.75rem;border-bottom:1px solid var(--line)}
-.creds li span{display:block;color:var(--muted);font-size:.9rem}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.creds h3{font-size:1.375rem;padding-bottom:12px;border-bottom:1px solid var(--rule-strong)}
+.creds ul{margin:0;padding:0;list-style:none}
+.creds li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.creds li span{display:block;color:var(--muted);font-size:1rem}
 
-/* About & contact */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.about p{max-width:60ch;margin:0 0 1rem}
-.contact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2rem}
-.contact h2{margin-bottom:.75rem}
-.contact p{color:var(--muted);margin:0 0 1.25rem}
-.contact ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
-.contact a{font-weight:600}
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.contact p{color:var(--muted);max-width:44ch;margin:16px 0 0}
+.contact .email{font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:-.01em;display:inline-block;margin-bottom:20px;overflow-wrap:anywhere}
+.contact ul{list-style:none;margin:0;padding:0;display:flex;gap:8px 28px;flex-wrap:wrap}
 
-footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid var(--line)}
+footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* EDIT markers: delete this rule once all placeholders are replaced */
-.todo{background:color-mix(in srgb,var(--learn) 18%,transparent);border-radius:3px;padding:0 .2em}
+.todo{background:var(--spot-soft);border-radius:2px;padding:0 .2em}
 
-@media (max-width:820px){
-  header.site .wrap{justify-content:flex-start;padding-top:1.5rem}
-  nav ul{gap:1.25rem}
-  .hero{padding:3rem 0}
-  .hero .wrap,.about{grid-template-columns:1fr;gap:2.5rem}
-  .case{grid-template-columns:1fr}
-  .item summary{grid-template-columns:1fr}
-  .tag{grid-row:auto;grid-column:1;justify-self:start;margin-top:.35rem}
-  .toggle{grid-column:1;grid-row:auto;text-align:left}
+@media (max-width:900px){
+  .hero{padding:48px 0 64px}
+  .hero .wrap,.feature,.about,.contact{grid-template-columns:minmax(0,1fr);gap:48px}
+  .creds{grid-template-columns:minmax(0,1fr);gap:40px}
+  section.block{padding:72px 0}
+  .entry summary{grid-template-columns:minmax(0,1fr)}
+  .entry .result{grid-row:auto;grid-column:1;text-align:left}
+  .case{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  nav ul{gap:20px}
+  .exercise{padding:16px}
+  .c64 .crt{padding:20px}
 }
 </style>
 </head>
@@ -200,11 +233,12 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
 
 <header class="site">
   <div class="wrap">
+    <a class="brand" href="#top">Jonathan Langer</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
-        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -216,111 +250,108 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Jonathan Langer</h1>
-        <ul class="statement">
-          <li class="s-learn">I design lessons that make technical skills make sense.</li>
-          <li class="s-build">I build tools that take busywork off people’s plates.</li>
-        </ul>
-        <p class="lede">Curious, lifelong learner. Nine years teaching, six in bank operations, and a habit of automating whatever slows people down.</p>
-        <p class="now">Lately, I’ve been building a data pipeline that takes in about 17,000 messy stock-market records every morning, cleans and checks each one, and publishes only what holds up. <span class="now-links"><a href="#market-pipeline">See how it works →</a><a href="/cleanitup/">Live results →</a></span></p>
-        <div class="btns">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="resume.pdf">Download resume</a>
+        <h1>Still reading the manual.</h1>
+        <p class="lede">I’m a curious, lifelong learner who isn’t afraid to try new things. This is where I keep what I’m learning to do: lessons that make technical skills make sense, and tools that take busywork off people’s plates.</p>
+        <p class="since">Nine years teaching. Six in bank operations. Always learning something new.</p>
+        <div class="actions-row">
+          <a class="btn" href="#work">See the work</a>
+          <a class="textlink" href="resume.pdf">Resume (PDF)</a>
         </div>
       </div>
 
-      <section class="game" aria-labelledby="game-title">
-        <h2 id="game-title">Program the dot</h2>
-        <p class="how">A little puzzle I made. Line up your moves, then press Run to send the dot to the star. <em>Plan carefully, debug cheerfully.</em></p>
+      <figure class="exercise" aria-labelledby="game-title">
+        <header>
+          <h2 id="game-title">Program the dot</h2>
+          <span class="tag">Exercise 1</span>
+        </header>
+        <p class="how">Line up your moves, then press Run to send the dot to the star.</p>
         <div class="board" id="board" role="img" aria-label="Puzzle grid"></div>
         <div class="program" id="program" aria-live="polite"></div>
         <div class="pad">
-          <button type="button" data-move="U" aria-label="Add move up">↑</button>
-          <button type="button" data-move="D" aria-label="Add move down">↓</button>
-          <button type="button" data-move="L" aria-label="Add move left">←</button>
-          <button type="button" data-move="R" aria-label="Add move right">→</button>
+          <button type="button" class="key" data-move="U" aria-label="Add move up"></button>
+          <button type="button" class="key" data-move="D" aria-label="Add move down"></button>
+          <button type="button" class="key" data-move="L" aria-label="Add move left"></button>
+          <button type="button" class="key" data-move="R" aria-label="Add move right"></button>
         </div>
-        <div class="actions">
-          <button type="button" id="undo">Undo</button>
-          <button type="button" id="newp">New</button>
-          <button type="button" class="run" id="run">Run</button>
+        <div class="ctrl">
+          <button type="button" class="key" id="undo">Undo</button>
+          <button type="button" class="key" id="newp">New</button>
+          <button type="button" class="key run" id="run">Run</button>
         </div>
-        <p class="msg" id="msg" aria-live="polite"></p>
-      </section>
+        <p class="screen" id="msg" aria-live="polite">READY.</p>
+        <figcaption>A little puzzle I made. Plan carefully, debug cheerfully.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ===== WORK ===== -->
   <section class="block" id="work">
     <div class="wrap">
-      <h2>Selected work</h2>
-      <p class="intro">Curriculum, software, and operations projects. Open any one to see the problem, what I did, and the result.</p>
+      <h2>Work</h2>
+      <p class="intro">Projects I’ve taken on to learn something new, some finished and some still in progress. Each one says what the problem was, what I tried, and what changed.</p>
 
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="learn" aria-pressed="false">Curriculum design</button>
-        <button type="button" data-filter="build" aria-pressed="false">Tools & apps</button>
-        <button type="button" data-filter="ops" aria-pressed="false">Operations</button>
-      </div>
+      <!-- FEATURED: MARKET DATA PIPELINE -->
+      <article class="feature" id="market-pipeline-wrap">
+        <div>
+          <h3>Market data pipeline</h3>
+          <p class="one">Every trading day it takes in about 17,000 messy stock-market records, checks each one against ten rules, and publishes only what holds up. Anything it sets aside is kept, with the reason.</p>
+          <div class="links">
+            <a href="/cleanitup/">Today’s results</a>
+            <a href="/cleanitup/docs/">The data model</a>
+            <a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a>
+          </div>
+        </div>
 
-      <div class="work">
+        <aside class="live" aria-labelledby="live-title">
+          <h4 id="live-title">How the pipeline works</h4>
+          <p class="day" id="live-day">Updated every trading day</p>
+          <table>
+            <tbody id="live-rows">
+              <tr><td>Records checked per day</td><td>~17,000</td></tr>
+              <tr><td>Validation rules</td><td>10</td></tr>
+              <tr><td>Bad rows silently deleted</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="live-note">If too many records fail, the pipeline holds back the day and keeps showing the last good one.</p>
+        </aside>
 
-        <!-- FEATURED DATA PROJECT: MARKET DATA PIPELINE -->
         <details class="item" id="market-pipeline" data-track="build">
-          <summary>
-            <h3>Market data pipeline</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">Takes in about 17,000 messy stock-market records every trading day, cleans and checks each one, and publishes only data that’s reliable enough to make decisions on.</p>
-            <p class="result">Live and updating daily · <a href="/cleanitup/">see today’s results</a></p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
+          <summary><span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Market data pipeline case study</span></summary>
           <div class="case">
             <div><h4>Problem</h4><p>Decisions are only as good as the data behind them, and raw data is rarely clean. Daily prices for thinly traded penny stocks are a good example: records arrive with missing prices, impossible values (a day’s high below its low), duplicates, numbers sent as text, and stale entries from earlier days. Loading that as-is produces reports nobody should trust. Quietly deleting the bad rows is no better, because it hides how incomplete the data is.</p></div>
-            <div><h4>What I built</h4><p>An automated pipeline that runs every weekday morning without anyone touching it. It:</p>
+            <div><h4>Result</h4><p>A pipeline that checks about 17,000 records every trading day and is upfront about its data. Its first live runs surfaced three real problems: a software version the cloud warehouse didn’t support, a connection conflict, and over 10,000 penny stocks missing their company details. I traced each to its cause and fixed it. Anyone using the results can see exactly how complete and trustworthy each day’s data is before relying on it.</p></div>
+            <div class="wide"><h4>What I built</h4><p>An automated pipeline that runs every weekday morning without anyone touching it. It:</p>
               <ul>
-                <li><strong>Collects</strong> the previous day’s prices for every US stock, including over-the-counter penny stocks, from a public market-data API. It retries through outages and automatically fills in any day a previous run missed</li>
-                <li><strong>Keeps the raw data</strong> exactly as it arrived, so any day can be re-checked or reprocessed later</li>
-                <li><strong>Cleans and validates</strong> every record with ten SQL rules. A record that fails is set aside with the reason it failed, never silently deleted, so nothing goes missing without a trace</li>
-                <li><strong>Separates “wrong” from “unusual.”</strong> A 300% jump in a penny stock can be real, so extreme moves are flagged for a person to review rather than thrown out</li>
-                <li><strong>Refuses to publish a bad day.</strong> If too many records fail, or a day arrives incomplete, the reports keep showing the last good day and an alert is raised automatically</li>
-                <li><strong>Presents the results</strong> on a public page that updates itself: the biggest penny-stock moves on unusual volume, the most volatile stocks, and a data-quality scorecard showing how much came in, what was set aside, and why</li>
+                <li><strong>Collects</strong> the previous day’s prices for every US stock, including over-the-counter penny stocks, from a public market-data API. It retries through outages and automatically fills in any day a previous run missed.</li>
+                <li><strong>Keeps the raw data</strong> exactly as it arrived, so any day can be re-checked or reprocessed later.</li>
+                <li><strong>Cleans and validates</strong> every record with ten SQL rules. A record that fails is set aside with the reason it failed, never silently deleted, so nothing goes missing without a trace.</li>
+                <li><strong>Separates “wrong” from “unusual.”</strong> A 300% jump in a penny stock can be real, so extreme moves are flagged for a person to review rather than thrown out.</li>
+                <li><strong>Refuses to publish a bad day.</strong> If too many records fail, or a day arrives incomplete, the reports keep showing the last good day and an alert is raised automatically.</li>
+                <li><strong>Presents the results</strong> on a public page that updates itself: the biggest penny-stock moves on unusual volume, the most volatile stocks, and a data-quality scorecard showing how much came in, what was set aside, and why.</li>
               </ul>
               <p>I chose the data source, tools and quality rules and designed how the pipeline should behave when things go wrong, then built, tested and deployed it with AI assistance.</p></div>
-            <div><h4>Tools & skills</h4><p>SQL (dbt), Python, DuckDB and MotherDuck (cloud data warehouse), GitHub Actions for scheduling and alerts, REST APIs, automated testing, data-quality design, data visualization.</p></div>
-            <div><h4>Result</h4><p>A pipeline that checks about 17,000 records every trading day and is upfront about its data. Its first live runs surfaced three real problems: a software version the cloud warehouse didn’t support, a connection conflict, and over 10,000 penny stocks missing their company details. I traced each to its cause and fixed it. Anyone using the results can see exactly how complete and trustworthy each day’s data is before relying on it.</p></div>
-            <div class="links"><a href="/cleanitup/">See live results</a><a href="/cleanitup/docs/">Explore the data model</a><a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a></div>
+            <div class="wide"><h4>Tools and skills</h4><p>SQL (dbt), Python, DuckDB and MotherDuck (cloud data warehouse), GitHub Actions for scheduling and alerts, REST APIs, automated testing, data-quality design, data visualization.</p></div>
           </div>
         </details>
+      </article>
 
-        <!-- CURRICULUM 1 -->
-        <details class="item" id="scope-and-sequence" data-track="learn">
-          <summary>
-            <h3>District CS scope and sequence</h3>
-            <span class="tag learn">Curriculum design</span>
-            <p class="one">A grades 6–8 computer science pathway aligned across multiple schools and two delivery models.</p>
-            <p class="result">In progress · completion targeted for May 2027</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Middle schools in the district taught computer science on different schedules and models, with uneven coverage of state standards between campuses.</p></div>
-            <div><h4>What I did</h4><p>As primary developer under the team lead, I’m unpacking the Iowa CS standards, building a vertical alignment map across schools, and creating a pacing guide and a standards-unpacking workbook for our PLC.</p></div>
-            <div><h4>Tools & skills</h4><p>Standards alignment, curriculum mapping, Google Sheets, cross-school collaboration.</p></div>
-            <div><h4>Result</h4><p>In progress, with completion targeted for May 2027.</p></div>
-          </div>
-        </details>
+      <ol class="entries">
 
         <!-- TOOL: NIGHTLY GRADE REPORT -->
-        <details class="item" id="nightly-report" data-track="build">
+        <li><details class="entry" id="nightly-report" data-track="build">
           <summary>
-            <h3>Nightly grade report</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">An automated daily reconciliation that checks every student’s work against two systems and flags what needs attention.</p>
-            <p class="result">Grading time per assignment: 30–60 min → about 10 min</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div>
+              <h3>Nightly grade report</h3>
+              <p class="kind">Tool, Google Apps Script</p>
+              <p class="one">An automated nightly check of every student’s work against two systems, flagging only what needs a teacher’s attention.</p>
+            </div>
+            <div class="result"><b>30–60 → 10 min</b><span>grading time per assignment</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
           </summary>
           <div class="case">
             <div><h4>Problem</h4><p>Each assignment for six sections of 8th grade required two checks per student: was the work turned in, and was the check-in form completed? Cross-referencing both systems by hand took 30–60 minutes per assignment, plus re-checking older zeros whenever late work came in.</p></div>
-            <div><h4>What I built</h4><p>A Google Apps Script that runs automatically every night after the deadline. It:</p>
+            <div><h4>Result</h4><p>Running nightly since mid-November 2026. On its first run, it backfilled the full month in chunks to clear a grading backlog. It cut grading time for completion-based assignments from 30–60 minutes to about 10, a 65–85% reduction. It handles the routine checking so my time goes to the assignments that need real judgment.</p></div>
+            <div class="wide"><h4>What I built</h4><p>A Google Apps Script that runs automatically every night after the deadline. It:</p>
               <ul>
                 <li>Pulls each newly due assignment, scores every student, and explains each zero (“Turned in, no form,” “Missing”)</li>
                 <li>Writes a color-coded report grouped by class period and sorted for fast gradebook entry</li>
@@ -328,94 +359,86 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
                 <li>Emails a morning summary of new scores and changes</li>
               </ul>
               <p>I designed the workflow and requirements, built and debugged it with AI assistance, then tested and deployed it.</p></div>
-            <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Classroom API, Forms and Sheets services, time-based triggers.</p></div>
-            <div><h4>Result</h4><p>Running nightly since mid-November 2026. On its first run, it backfilled the full month in chunks to clear a grading backlog. It cut grading time for completion-based assignments from 30–60 minutes to about 10, a 65–85% reduction. It handles the routine checking so my time goes to the assignments that need real judgment.</p></div>
+            <div class="wide"><h4>Tools and skills</h4><p>Google Apps Script (JavaScript), Classroom API, Forms and Sheets services, time-based triggers.</p></div>
           </div>
-        </details>
+        </details></li>
 
         <!-- TOOL: PS QUICK DISCIPLINE -->
-        <details class="item" id="quick-discipline" data-track="build">
+        <li><details class="entry" id="quick-discipline" data-track="build">
           <summary>
-            <h3>PS Quick Discipline</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">A Chrome extension that turns a five-minute PowerSchool entry into a 30-second one.</p>
-            <p class="result">Each entry: about 5 min → 30 sec</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div>
+              <h3>PS Quick Discipline</h3>
+              <p class="kind">Tool, Chrome extension</p>
+              <p class="one">Turns a five-minute PowerSchool discipline entry into a thirty-second one.</p>
+            </div>
+            <div class="result"><b>5 min → 30 s</b><span>per entry</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
           </summary>
           <div class="case">
             <div><h4>Problem</h4><p>Logging a discipline entry in PowerSchool and letting parents know took about 5 minutes per entry, filling in the same kinds of details each time.</p></div>
+            <div><h4>Result</h4><p>Cut each entry from about 5 minutes to 30 seconds, a 90% reduction.</p></div>
             <div><h4>What I built</h4><p>A Chrome extension that:</p>
               <ul>
                 <li>Pre-fills discipline entries with templated responses</li>
                 <li>Adds parent emails automatically, for faster communication with families</li>
               </ul></div>
-            <div><h4>Tools & skills</h4><p>JavaScript, Chrome extension development, PowerSchool.</p></div>
-            <div><h4>Result</h4><p>Cut each entry from about 5 minutes to 30 seconds, a 90% reduction, and passed the school’s IT approval process.</p></div>
+            <div><h4>Tools and skills</h4><p>JavaScript, Chrome extension development, PowerSchool.</p></div>
           </div>
-        </details>
+        </details></li>
 
-        <!-- TOOL 1 -->
-        <details class="item unfinished" id="grading-tool" data-track="build">
+        <!-- CURRICULUM: SCOPE AND SEQUENCE -->
+        <li><details class="entry" id="scope-and-sequence" data-track="learn">
           <summary>
-            <h3>Automated grading tool</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">A rule-based Google Apps Script grader that scored about 150 student project packets.</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div>
+              <h3>District CS scope and sequence</h3>
+              <p class="kind">Curriculum design</p>
+              <p class="one">A grades 6–8 computer science pathway, aligned across multiple schools and two delivery models.</p>
+            </div>
+            <div class="result"><b class="soft">In progress</b><span>completion targeted for May 2027</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
           </summary>
           <div class="case">
-            <div><h4>Problem</h4><p>Grading roughly 150 multi-part project packets by hand would have taken days and produced inconsistent scoring.</p></div>
-            <div><h4>What I did</h4><p>Wrote an Apps Script tool that reads each submission, applies rubric rules, and writes scores and feedback back to a gradebook sheet.</p></div>
-            <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Google Sheets and Docs APIs, rubric design.</p></div>
-            <div><h4>Result</h4><p><span class="todo">[EDIT: hours saved, e.g., ~X hours down to Y]</span></p></div>
-            <div class="links"><a href="#">Code on GitHub</a><a href="#">Watch walkthrough</a></div>
+            <div><h4>Problem</h4><p>Middle schools in the district taught computer science on different schedules and models, with uneven coverage of state standards between campuses.</p></div>
+            <div><h4>What I’m doing</h4><p>As primary developer under the team lead, I’m unpacking the Iowa CS standards, building a vertical alignment map across schools, and creating a pacing guide and a standards-unpacking workbook for our PLC.</p></div>
+            <div><h4>Tools and skills</h4><p>Standards alignment, curriculum mapping, Google Sheets, cross-school collaboration.</p></div>
+            <div><h4>Result</h4><p>In progress, with completion targeted for May 2027.</p></div>
           </div>
-        </details>
+        </details></li>
 
-        <!-- CURRICULUM 2 -->
-        <details class="item unfinished" id="iot-unit" data-track="learn">
+        <!-- TOOL: NOISE MONITOR -->
+        <li><details class="entry" id="noise-monitor" data-track="build">
           <summary>
-            <h3>IoT design project unit</h3>
-            <span class="tag learn">Curriculum design</span>
-            <p class="one">A full 7th grade unit where students research a problem, collect survey data, and pitch a connected-device solution.</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Students needed a project that connected coding and data to real decisions, not just isolated exercises.</p></div>
-            <div><h4>What I did</h4><p>Designed lessons on survey design and turning data into decisions, a game-based review, a 40-question final review, and a pitch day students presented at.</p></div>
-            <div><h4>Tools & skills</h4><p>Project-based learning, assessment design, Google Slides and Forms, game-based review.</p></div>
-            <div><h4>Result</h4><p><span class="todo">[EDIT: completion rate, student feedback, or a standout pitch]</span></p></div>
-            <div class="links"><a href="#">View unit overview</a></div>
-          </div>
-        </details>
-
-        <!-- TOOL 2 -->
-        <details class="item" id="noise-monitor" data-track="build">
-          <summary>
-            <h3>Classroom noise monitor</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">A browser app that listens to room volume and turns staying focused into a team goal.</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div>
+              <h3>Classroom noise monitor</h3>
+              <p class="kind">Tool, web app</p>
+              <p class="one">A browser app that listens to room volume and turns staying focused into a team goal, with quiet streaks on a leaderboard.</p>
+            </div>
+            <div class="result"><b class="soft">In daily use</b><span>in my classroom</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
           </summary>
           <div class="case">
             <div><h4>Problem</h4><p>Reminding a full class about noise levels took instruction time and put the teacher in the role of enforcer.</p></div>
-            <div><h4>What I did</h4><p>Built a web app that auto-calibrates to the room, shows tiered warnings, and tracks quiet streaks on a leaderboard.</p></div>
-            <div><h4>Tools & skills</h4><p>JavaScript, Web Audio API, HTML/CSS, GitHub Pages, iterating from user feedback.</p></div>
             <div><h4>Result</h4><p>Helped with classroom management by giving students evidence of their own noise levels.</p></div>
+            <div><h4>What I did</h4><p>Built a web app that auto-calibrates to the room, shows tiered warnings, and tracks quiet streaks on a leaderboard.</p></div>
+            <div><h4>Tools and skills</h4><p>JavaScript, Web Audio API, HTML/CSS, GitHub Pages, iterating from user feedback.</p></div>
           </div>
-        </details>
+        </details></li>
 
-        <!-- OPS 1 -->
-        <details class="item" id="banking-operations" data-track="ops">
+        <!-- OPS: BANKING -->
+        <li><details class="entry" id="banking-operations" data-track="ops">
           <summary>
-            <h3>Banking operations and teller training</h3>
-            <span class="tag ops">Operations</span>
-            <p class="one">Six years of deposit operations across two banks, including training tellers at three branches.</p>
-            <p class="result">A standard 8-hour workload, done in about 4</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div>
+              <h3>Banking operations and teller training</h3>
+              <p class="kind">Operations, two banks</p>
+              <p class="one">Six years of deposit operations, including training tellers at three branches.</p>
+            </div>
+            <div class="result"><b>8 h → 4 h</b><span>for a standard day’s workload</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
           </summary>
           <div class="case">
             <div><h4>Problem</h4><p>A community bank’s deposit operations depended on fast, accurate processing every day, and tellers at three branches needed to scan deposits correctly and keep their equipment running.</p></div>
-            <div><h4>What I did</h4>
+            <div><h4>Result</h4><p>Completed a standard 8-hour deposit operations workload in about 4 hours. Six years of daily work in regulated banking operations, across two banks.</p></div>
+            <div class="wide"><h4>What I did</h4>
               <ul>
                 <li>Processed deposits and handled data entry in a regulated banking environment at First National Bank Minnesota</li>
                 <li>Trained tellers at three branches on deposit scanning procedures, using printed handouts and hands-on coaching</li>
@@ -423,62 +446,38 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
                 <li>Supported the department’s transition when deposit operations were outsourced to Fiserv</li>
                 <li>Later scanned and balanced deposits at Fifth Third Bank’s operations center</li>
               </ul></div>
-            <div><h4>Tools & skills</h4><p>Deposit processing and balancing, check scanning equipment, 10-key and data entry (typing 75–90 words per minute), teller training, troubleshooting.</p></div>
-            <div><h4>Result</h4><p>Completed a standard 8-hour deposit operations workload in about 4 hours. Six years of daily work in regulated banking operations, across two banks.</p></div>
+            <div class="wide"><h4>Tools and skills</h4><p>Deposit processing and balancing, check scanning equipment, 10-key and data entry (typing 75–90 words per minute), teller training, troubleshooting.</p></div>
           </div>
-        </details>
+        </details></li>
 
+        <!-- UNFINISHED: hidden until written up (same drafts as the live site) -->
+        <li><details class="entry unfinished" id="grading-tool"><summary><div><h3>Automated grading tool</h3><p class="one">A rule-based Google Apps Script grader that scored about 150 student project packets.</p></div></summary><div class="case"><div><h4>Result</h4><p><span class="todo">[EDIT: hours saved]</span></p></div></div></details></li>
+        <li><details class="entry unfinished" id="iot-unit"><summary><div><h3>IoT design project unit</h3><p class="one">A full 7th grade unit where students research a problem, collect survey data, and pitch a connected-device solution.</p></div></summary><div class="case"><div><h4>Result</h4><p><span class="todo">[EDIT: completion rate, student feedback, or a standout pitch]</span></p></div></div></details></li>
+        <li><details class="entry unfinished" id="design-unit"><summary><div><h3>Human-centered design unit</h3><p class="one">Lessons that teach empathy and user interviews before students design anything.</p></div></summary><div class="case"><div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div></div></details></li>
+        <li><details class="entry unfinished" id="escape-room"><summary><div><h3>BREACH: Node 7 escape room</h3><p class="one">A web-based escape room that turns computer science review into a timed team mission.</p></div></summary><div class="case"><div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div></div></details></li>
+        <li><details class="entry unfinished" id="digital-citizenship"><summary><div><h3>Digital citizenship curriculum</h3><p class="one">A school-wide expectations framework and lessons on responsible technology use.</p></div></summary><div class="case"><div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div></div></details></li>
+      </ol>
+    </div>
+  </section>
 
-        <!-- CURRICULUM 3 -->
-        <details class="item unfinished" id="design-unit" data-track="learn">
-          <summary>
-            <h3>Human-centered design unit</h3>
-            <span class="tag learn">Curriculum design</span>
-            <p class="one">Lessons that teach empathy and user interviews before students design anything.</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Students jumped straight to building without understanding who they were building for.</p></div>
-            <div><h4>What I did</h4><p>Wrote lessons on empathy mapping and user interviews, plus a full unit assessment.</p></div>
-            <div><h4>Tools & skills</h4><p>Design thinking, backward design, assessment writing.</p></div>
-            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
-          </div>
-        </details>
-
-        <!-- TOOL 4 -->
-        <details class="item unfinished" id="escape-room" data-track="build">
-          <summary>
-            <h3>BREACH: Node 7 escape room</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">A web-based escape room that turns computer science review into a timed team mission.</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Review days often felt like repeat lessons, and engagement dropped.</p></div>
-            <div><h4>What I did</h4><p>Built a story-driven puzzle sequence where each lock requires applying a concept from the unit.</p></div>
-            <div><h4>Tools & skills</h4><p>HTML, CSS, JavaScript, game design, GitHub Pages.</p></div>
-            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
-            <div class="links"><a href="#">Play it</a></div>
-          </div>
-        </details>
-
-        <!-- CURRICULUM 4 -->
-        <details class="item unfinished" id="digital-citizenship" data-track="learn">
-          <summary>
-            <h3>Digital citizenship curriculum</h3>
-            <span class="tag learn">Curriculum design</span>
-            <p class="one">A school-wide expectations framework and lessons on responsible technology use.</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Students needed shared, memorable expectations for using devices and the internet.</p></div>
-            <div><h4>What I did</h4><p>Created a branded expectations matrix, poster, lessons, and game-based review questions.</p></div>
-            <div><h4>Tools & skills</h4><p>Curriculum writing, visual design, Gimkit.</p></div>
-            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
-          </div>
-        </details>
-
+  <!-- ===== ABOUT ===== -->
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p class="big">I learned to program on my dad’s Commodore 64 by working through the instruction manual, one page at a time. I’ve been learning that way ever since.</p>
+        <p>When something new comes along, I like to dig in, figure it out, and then help the people around me feel at home with it too. I’ve taught for nine years, first English and now computer science, and spent six years in banking operations before that.</p>
+        <p>That’s the work I want to keep doing: designing training, building tools, and helping people use technology well.</p>
       </div>
+      <figure class="c64">
+        <div class="crt" aria-hidden="true">    **** COMMODORE 64 BASIC V2 ****
+
+ 64K RAM SYSTEM  38911 BASIC BYTES FREE
+
+READY.
+<span class="cursor"></span></div>
+        <figcaption>Where it started: the Commodore 64 start-up screen, and a manual to work through.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -486,13 +485,13 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
   <section class="block" id="credentials">
     <div class="wrap">
       <h2>Credentials</h2>
-      <p class="intro">Formal education and the training I’ve added since.</p>
+      <p class="intro">Formal education, and the training I’ve added since.</p>
       <div class="creds">
         <div>
           <h3>Education</h3>
           <ul>
             <li>Master of Arts in Teaching<span>Liberty University, 2022</span></li>
-            <li>BS in Religious Studies<span>Pillsbury College, 2005 · minors in English and Communications</span></li>
+            <li>BS in Religious Studies<span>Pillsbury College, 2005. Minors in English and Communications</span></li>
           </ul>
         </div>
         <div>
@@ -500,7 +499,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           <ul>
             <li>Google AI Professional Certificate<span>Google</span></li>
             <li>Google IT Support Professional Certificate<span>Coursera</span></li>
-            <li>Google Project Management Professional Certificate<span>Coursera · in progress</span></li>
+            <li>Google Project Management Professional Certificate<span>Coursera, in progress</span></li>
           </ul>
         </div>
         <div>
@@ -508,28 +507,26 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           <ul>
             <li>NewBoCo computer science educator conference<span>Physical computing and LED programming</span></li>
             <li>Code.org CS Discoveries</li>
-            <li>Computer Science Teachers Association (CSTA)<span>Member since 2026</span></li>
+            <li>Computer Science Teachers Association<span>Member since 2026</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== ABOUT + CONTACT ===== -->
-  <section class="block" id="about">
-    <div class="wrap about">
+  <!-- ===== CONTACT ===== -->
+  <section class="block" id="contact">
+    <div class="wrap contact">
       <div>
-        <h2>About</h2>
-        <p style="margin-top:1rem">I’ve taught for nine years, first English and now computer science, and spent six years in banking operations before that. The common thread is older than either job. I learned to program on my dad’s Commodore 64 by working through the instruction manual, and I’ve been the person reading the manual ever since: the one who figures out the new system, then helps everyone else feel at home with it.</p>
-        <p>That’s the work I want to keep doing: designing training, building tools, and helping people use technology well.</p>
-      </div>
-      <div class="contact" id="contact">
-        <h2>Contact</h2>
+        <h2 style="font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.02em">Contact</h2>
         <p>Open to roles in technical training, instructional design, implementation, and educational technology.</p>
+      </div>
+      <div>
+        <a class="email" href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a>
         <ul>
-          <li><a href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a></li>
           <li><a href="https://www.linkedin.com/in/jonathanlanger81/">LinkedIn</a></li>
           <li><a href="https://github.com/jonathanmlanger">GitHub</a></li>
+          <li><a href="resume.pdf">Resume (PDF)</a></li>
         </ul>
       </div>
     </div>
@@ -537,19 +534,29 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr">2026</span> Jonathan Langer</div>
+  <div class="wrap"><span>© <span id="yr">2026</span> Jonathan Langer</span><span>Set in Newsreader and IBM Plex Mono</span></div>
 </footer>
 
 <script>
+// ===== Exercise 1: Program the dot =====
 (() => {
 const N = 6, MAX = 16;
 const DIRS = {U:[-1,0], D:[1,0], L:[0,-1], R:[0,1]};
-const ICON = {U:'↑', D:'↓', L:'←', R:'→'};
+const ARROW = {
+  U:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>',
+  D:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg>',
+  L:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5"/></svg>',
+  R:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5"/></svg>'
+};
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+document.querySelectorAll('[data-move]').forEach(b => b.innerHTML = ARROW[b.dataset.move]);
+
 const boardEl = document.getElementById('board');
 const progEl = document.getElementById('program');
 const msgEl = document.getElementById('msg');
 const runBtn = document.getElementById('run');
 let walls, start, goal, best, prog = [], pos, facing = 'R', running = false, solvedCount = 0;
+const say = t => { msgEl.textContent = t; };
 
 function shortest(s, g, w){
   const seen = new Set([s.join()]); const q = [[s,0]];
@@ -577,7 +584,7 @@ function newPuzzle(){
     best = shortest(start, goal, walls);
   } while(best < 6 || best > 10);
   prog = []; pos = [...start]; facing = goal[1] < start[1] ? 'L' : 'R';
-  msgEl.textContent = 'The shortest route takes ' + best + ' moves. No pressure.';
+  say('READY. The shortest route takes ' + best + ' moves. No pressure.');
   draw(); drawProg();
 }
 
@@ -589,7 +596,7 @@ function draw(trail = [], mood = ''){
     const k = r+','+c, d = document.createElement('div');
     d.className = 'cell';
     if(walls.has(k)) d.classList.add('wall');
-    else if(k===goal.join()){ d.classList.add(atGoal ? 'win' : 'goal'); if(!atGoal) d.textContent = '★'; }
+    else if(k===goal.join()){ d.classList.add(atGoal ? 'win' : 'goal'); if(!atGoal) d.innerHTML = STAR; }
     else if(t.has(k)) d.classList.add('trail');
     if(r===pos[0] && c===pos[1]){
       const b = document.createElement('div');
@@ -602,11 +609,11 @@ function draw(trail = [], mood = ''){
 
 function drawProg(active = -1, bad = -1){
   progEl.innerHTML = '';
-  if(!prog.length) progEl.innerHTML = '<span class="empty">Your program goes here</span>';
+  if(!prog.length) progEl.innerHTML = '<span class="empty">10 REM your program goes here</span>';
   prog.forEach((m,i) => {
     const s = document.createElement('span');
     s.className = 'chip' + (i===active ? ' now' : '') + (i===bad ? ' bad' : '');
-    s.textContent = ICON[m]; progEl.appendChild(s);
+    s.innerHTML = ARROW[m]; progEl.appendChild(s);
   });
   runBtn.disabled = !prog.length || running;
 }
@@ -614,7 +621,7 @@ function drawProg(active = -1, bad = -1){
 function reset(){ pos = [...start]; facing = prog.length ? prog[prog.length-1] : facing; }
 function add(m){
   if(running) return;
-  if(prog.length >= MAX){ msgEl.textContent = 'That’s a long program! Try Undo and look for a shorter path.'; return; }
+  if(prog.length >= MAX){ say('That’s a long program. Try Undo and look for a shorter path.'); return; }
   prog.push(m); reset(); draw(); drawProg();
 }
 function undo(){ if(running) return; prog.pop(); reset(); draw(); drawProg(); }
@@ -624,7 +631,7 @@ function run(){
   running = true; pos = [...start];
   const trail = [[...start]]; let i = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  msgEl.textContent = 'Running…'; drawProg(0);
+  say('RUN'); drawProg(0);
   const stop = () => { running = false; runBtn.disabled = false; };
   const step = () => {
     facing = prog[i];
@@ -632,7 +639,7 @@ function run(){
     const nr = pos[0]+dr, nc = pos[1]+dc;
     if(nr<0||nc<0||nr>=N||nc>=N||walls.has(nr+','+nc)){
       draw(trail, 'bump'); drawProg(-1, i);
-      msgEl.textContent = 'Bonk! Move ' + (i+1) + ' runs into ' + (walls.has(nr+','+nc) ? 'a wall' : 'the edge') + '. Every good program has a bug or two. Undo back to it and try again.';
+      say('?BONK ERROR IN MOVE ' + (i+1) + '. It runs into ' + (walls.has(nr+','+nc) ? 'a wall' : 'the edge') + '. Every good program has a bug or two. Undo back to it and try again.');
       return stop();
     }
     pos = [nr,nc]; trail.push([...pos]);
@@ -640,16 +647,16 @@ function run(){
       draw(trail, 'happy'); drawProg(i);
       const n = i+1; solvedCount++;
       let m = n === best
-        ? 'Made it in ' + n + ' moves — the shortest possible. Beautiful program!'
+        ? 'Made it in ' + n + ' moves, the shortest possible. Beautiful program.'
         : 'Made it in ' + n + ' moves. The shortest is ' + best + '. Can you find it?';
       if(n === best && solvedCount >= 3) m += ' You’re on a roll; I’d hire you.';
-      msgEl.textContent = m;
+      say(m);
       return stop();
     }
     draw(trail); drawProg(i);
     i++;
     if(i >= prog.length){
-      msgEl.textContent = 'So close! The program ran out of moves before the star. Add a few more.';
+      say('So close. The program ran out of moves before the star. Add a few more.');
       drawProg(); return stop();
     }
     setTimeout(step, reduce ? 120 : 280);
@@ -662,7 +669,7 @@ document.getElementById('undo').addEventListener('click', undo);
 document.getElementById('newp').addEventListener('click', () => { if(!running) newPuzzle(); });
 runBtn.addEventListener('click', run);
 // Arrow keys only work once the puzzle has focus, so they never hijack page scrolling
-document.querySelector('.game').addEventListener('keydown', e => {
+document.querySelector('.exercise').addEventListener('keydown', e => {
   const map = {ArrowUp:'U', ArrowDown:'D', ArrowLeft:'L', ArrowRight:'R'};
   if(map[e.key]){ e.preventDefault(); add(map[e.key]); }
   else if(e.key === 'Backspace'){ e.preventDefault(); undo(); }
@@ -671,29 +678,43 @@ newPuzzle();
 })();
 </script>
 <script>
-  // Project filters (unfinished projects stay hidden until they're written up)
-  const items = document.querySelectorAll('.item:not(.unfinished)');
-  const tracks = new Set([...items].map(it => it.dataset.track));
-  document.querySelectorAll('.filters button').forEach(b => {
-    if (b.dataset.filter !== 'all' && !tracks.has(b.dataset.filter)) b.remove();
-  });
-  if (tracks.size < 2) document.querySelector('.filters')?.remove();
-  const buttons = document.querySelectorAll('.filters button');
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
-      items.forEach(it => { it.hidden = f !== 'all' && it.dataset.track !== f; });
-    });
-  });
+// ===== Live numbers from the pipeline's public feed =====
+// The static facts in the panel stay if this can't load (offline, feed down, scripts off).
+(async () => {
+  try {
+    const res = await fetch('/cleanitup/data/latest.json', {cache:'no-store'});
+    if (!res.ok) return;
+    const d = await res.json();
+    const day = d.latest_quality_session || d.published?.latest_published_session;
+    const card = (d.quality_scorecard || []).find(r => r.trading_date === day) || (d.quality_scorecard || []).at(-1);
+    if (!day || !card) return;
+    const fmt = n => Number(n).toLocaleString('en-US');
+    const when = new Date(day + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+    const reasons = (d.failure_reasons || []).map(r => r.reason.replace(/_/g,' ')).join(', ');
+    document.getElementById('live-title').textContent = 'Latest published day, live from the pipeline';
+    document.getElementById('live-day').textContent = 'Trading day ' + when;
+    document.getElementById('live-rows').innerHTML = [
+      ['Records received', fmt(card.rows_received)],
+      ['Accepted and published', fmt(card.rows_accepted)],
+      ['Set aside, with a reason', fmt(card.rows_rejected)],
+      ['Flagged for a person to review', fmt(card.rows_with_warnings)]
+    ].map(([k,v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('');
+    document.getElementById('live-note').textContent =
+      (reasons ? 'Set aside this time for: ' + reasons + '. ' : '') +
+      'Nothing is silently deleted. ' + fmt(d.published?.sessions_published || 0) + ' trading days published so far.';
+  } catch (e) { /* keep the static facts */ }
+})();
+</script>
+<script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const items = document.querySelectorAll('details.entry:not(.unfinished), details#market-pipeline');
 
-  // Close button at the bottom of each case study
   items.forEach(item => {
+    // Close button at the bottom of each case study
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'close-case';
-    btn.textContent = 'Close';
+    btn.textContent = 'Close case study';
     btn.addEventListener('click', () => {
       item.open = false;
       const sum = item.querySelector('summary');
@@ -704,18 +725,17 @@ newPuzzle();
 
     // Keep the address bar pointing at the open case study, so it can be shared
     item.addEventListener('toggle', () => {
-      // try/catch: some previews (like Claude's) block address-bar changes
       try {
         if (item.open) history.replaceState(null, '', '#' + item.id);
         else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
-      } catch (e) { /* ignore; the case study still opens and closes */ }
+      } catch (e) { /* some previews block address-bar changes */ }
     });
   });
 
   // Open a case study when someone arrives on its link (e.g. #nightly-report)
   function openFromHash() {
     const el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el && el.matches('details.item')) { el.open = true; el.scrollIntoView(); }
+    if (el && el.matches('details')) { el.open = true; el.scrollIntoView(); }
   }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
