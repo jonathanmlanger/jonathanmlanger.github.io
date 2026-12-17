@@ -172,6 +172,8 @@ details[open] > summary .toggle::after{content:"Close"}
 .feature .case{padding-top:24px}
 .case > div{min-width:0}
 .case .wide{grid-column:1 / -1}
+.case .live{max-width:520px}
+.case .entry-links{display:flex;gap:8px 24px;flex-wrap:wrap;margin:20px 0 0}
 .case h4{font:500 .85rem var(--mono);color:var(--muted);margin:0 0 8px}
 .case p{margin:0;font-size:1.05rem}
 .case p + p,.case ul + p{margin-top:12px}
@@ -290,33 +292,63 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
       <h2>Work</h2>
       <p class="intro">Projects I’ve taken on to learn something new, some finished and some still in progress. Each one says what the problem was, what I tried, and what changed.</p>
 
-      <!-- FEATURED: MARKET DATA PIPELINE -->
-      <article class="feature" id="market-pipeline-wrap">
+      <!-- FEATURED: MYSTERY PIXEL BUILDER -->
+      <article class="feature" id="mystery-pixel-wrap">
         <div>
-          <h3>Market data pipeline</h3>
-          <p class="one">Every trading day it takes in about 17,000 messy stock-market records, checks each one against ten rules, and publishes only what holds up. Anything it sets aside is kept, with the reason.</p>
+          <h3>Mystery Pixel Builder</h3>
+          <p class="one">A free web tool that turns any picture and a set of review questions into a self-checking Google Sheet. Each right answer reveals part of a hidden pixel-art picture.</p>
           <div class="links">
-            <a href="/cleanitup/">Today’s results</a>
-            <a href="/cleanitup/docs/">The data model</a>
-            <a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a>
+            <a href="https://mystery-pixel.jonathanlanger.workers.dev/">Try the tool</a>
+            <a href="https://github.com/jonathanmlanger/mystery-pixel">Code on GitHub</a>
           </div>
         </div>
 
-        <aside class="live" aria-labelledby="live-title">
-          <h4 id="live-title">How the pipeline works</h4>
-          <p class="day" id="live-day">Updated every trading day</p>
+        <aside class="live" aria-labelledby="mp-title">
+          <h4 id="mp-title">How it works</h4>
+          <p class="day">Live, and free for any teacher</p>
           <table>
-            <tbody id="live-rows">
-              <tr><td>Records checked per day</td><td>~17,000</td></tr>
-              <tr><td>Validation rules</td><td>10</td></tr>
-              <tr><td>Bad rows silently deleted</td><td>0</td></tr>
+            <tbody>
+              <tr><td>Steps for the teacher</td><td>4</td></tr>
+              <tr><td>Questions per activity</td><td>5–20</td></tr>
+              <tr><td>Answers stored in the sheet</td><td>0</td></tr>
+              <tr><td>Student data collected</td><td>None</td></tr>
             </tbody>
           </table>
-          <p class="note" id="live-note">If too many records fail, the pipeline holds back the day and keeps showing the last good one.</p>
+          <p class="note">The sheet checks answers by fingerprint instead of storing them, so a student who unhides every tab finds only numbers.</p>
         </aside>
 
-        <details class="item" id="market-pipeline" data-track="build">
-          <summary><span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Market data pipeline case study</span></summary>
+        <details class="item" id="mystery-pixel" data-track="build">
+          <summary><span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mystery Pixel Builder case study</span></summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Self-checking pixel-art activities are a favorite for review days: students answer questions, and each right answer colors in part of a hidden picture. Building one by hand in a spreadsheet takes hours, though, and many ready-made ones can be beaten by unhiding a tab to find the answer key.</p></div>
+            <div><h4>Result</h4><p>Live and free since December 2026, and I’m sharing it with teachers before winter break. Before launch I tested it the way it will really be used: in Google Sheets, through Google Classroom’s “Make a copy for each student,” and by trying to cheat on a student copy. Next, a few colleagues will build activities with it, and their feedback will shape what I change.</p></div>
+            <div class="wide"><h4>What I built</h4><p>A four-step web page that runs in the browser:</p>
+              <ul>
+                <li><strong>Picture.</strong> Upload any image or pick a sample. It becomes a pixel grid in 6–12 colors, split into one region per question.</li>
+                <li><strong>Questions.</strong> Type them, paste them from a spreadsheet, or have AI draft them from one or two class standards. Each draft is tagged with the standard it covers and marked “check this” until the teacher approves it.</li>
+                <li><strong>Try it.</strong> The teacher answers like a student and watches the picture fill in, using the same math as the sheet, to catch typos before students do.</li>
+                <li><strong>Download.</strong> A ready-to-assign Google Sheet file, with short steps for Drive and Classroom.</li>
+              </ul>
+              <p>The sheet stores no answers and no readable picture. Spreadsheet formulas turn each answer into a numeric fingerprint, and each part of the picture is scrambled with a key that only the right answer produces. It’s cheat-resistant, not cheat-proof: a student who writes code could still break it, and the tool says so.</p>
+              <p>I designed how it should work, including the anti-cheat approach and what teachers see at each step, then built, tested and deployed it with AI assistance.</p></div>
+            <div class="wide"><h4>Tools and skills</h4><p>JavaScript, Canvas image processing, spreadsheet formula design (Google Sheets), ExcelJS, the Claude API, Cloudflare Workers, automated browser and spreadsheet testing, security design.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <ol class="entries">
+
+        <!-- TOOL: MARKET DATA PIPELINE -->
+        <li><details class="entry" id="market-pipeline" data-track="build">
+          <summary>
+            <div>
+              <h3>Market data pipeline</h3>
+              <p class="kind">Tool, data pipeline</p>
+              <p class="one">Every trading day it takes in about 17,000 messy stock-market records, checks each one against ten rules, and publishes only what holds up. Anything it sets aside is kept, with the reason.</p>
+            </div>
+            <div class="result"><b>~17,000</b><span>records checked every trading day</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
+          </summary>
           <div class="case">
             <div><h4>Problem</h4><p>Decisions are only as good as the data behind them, and raw data is rarely clean. Daily prices for thinly traded penny stocks are a good example: records arrive with missing prices, impossible values (a day’s high below its low), duplicates, numbers sent as text, and stale entries from earlier days. Loading that as-is produces reports nobody should trust. Quietly deleting the bad rows is no better, because it hides how incomplete the data is.</p></div>
             <div><h4>Result</h4><p>A pipeline that checks about 17,000 records every trading day and is upfront about its data. Its first live runs surfaced three real problems: a software version the cloud warehouse didn’t support, a connection conflict, and over 10,000 penny stocks missing their company details. I traced each to its cause and fixed it. Anyone using the results can see exactly how complete and trustworthy each day’s data is before relying on it.</p></div>
@@ -331,11 +363,23 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
               </ul>
               <p>I chose the data source, tools and quality rules and designed how the pipeline should behave when things go wrong, then built, tested and deployed it with AI assistance.</p></div>
             <div class="wide"><h4>Tools and skills</h4><p>SQL (dbt), Python, DuckDB and MotherDuck (cloud data warehouse), GitHub Actions for scheduling and alerts, REST APIs, automated testing, data-quality design, data visualization.</p></div>
+            <div class="wide">
+              <aside class="live" aria-labelledby="live-title">
+          <h4 id="live-title">How the pipeline works</h4>
+          <p class="day" id="live-day">Updated every trading day</p>
+          <table>
+            <tbody id="live-rows">
+              <tr><td>Records checked per day</td><td>~17,000</td></tr>
+              <tr><td>Validation rules</td><td>10</td></tr>
+              <tr><td>Bad rows silently deleted</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="live-note">If too many records fail, the pipeline holds back the day and keeps showing the last good one.</p>
+        </aside>
+              <p class="entry-links"><a href="/cleanitup/">Today’s results</a> <a href="/cleanitup/docs/">The data model</a> <a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a></p>
+            </div>
           </div>
-        </details>
-      </article>
-
-      <ol class="entries">
+        </details></li>
 
         <!-- TOOL: NIGHTLY GRADE REPORT -->
         <li><details class="entry" id="nightly-report" data-track="build">
@@ -707,7 +751,7 @@ newPuzzle();
 </script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  const items = document.querySelectorAll('details.entry:not(.unfinished), details#market-pipeline');
+  const items = document.querySelectorAll('details.entry:not(.unfinished), details#mystery-pixel');
 
   items.forEach(item => {
     // Close button at the bottom of each case study
