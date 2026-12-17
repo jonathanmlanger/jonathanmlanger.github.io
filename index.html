@@ -78,6 +78,10 @@ nav a:hover{color:var(--ink)}
 .hero h1{font-size:clamp(2.75rem,6vw,4.75rem);letter-spacing:-.025em;line-height:1.02}
 .hero .lede{font-size:clamp(1.2rem,1.6vw,1.375rem);line-height:1.5;max-width:38ch;margin:28px 0 0}
 .hero .since{color:var(--muted);margin:16px 0 0;font-size:1.05rem}
+.lately{margin:28px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--spot);max-width:44ch}
+.lately-label{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:4px}
+.lately p{margin:0;font-size:1.05rem;line-height:1.5}
+.lately-links{display:inline-flex;gap:16px;margin-left:6px;white-space:nowrap}
 .actions-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:40px}
 .btn{display:inline-block;padding:14px 24px;border-radius:4px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:1.05rem;font-weight:500;transition:background-color .2s var(--ease),transform .1s var(--ease)}
 .btn:hover{background:color-mix(in srgb,var(--ink) 85%,var(--spot))}
@@ -255,6 +259,10 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
         <h1>Still reading the manual.</h1>
         <p class="lede">I’m a curious, lifelong learner who isn’t afraid to try new things. This is where I keep what I’m learning to do: lessons that make technical skills make sense, and tools that take busywork off people’s plates.</p>
         <p class="since">Nine years teaching. Six in bank operations. Always learning something new.</p>
+        <div class="lately">
+          <span class="lately-label">Lately</span>
+          <p>I’ve been building Mystery Pixel Builder, a free tool that turns a picture and a set of review questions into a self-checking Google Sheet for teachers. <span class="lately-links"><a href="#mystery-pixel">How it works</a><a href="https://mystery-pixel.jonathanlanger.workers.dev/">Try it</a></span></p>
+        </div>
         <div class="actions-row">
           <a class="btn" href="#work">See the work</a>
           <a class="textlink" href="resume.pdf">Resume (PDF)</a>
