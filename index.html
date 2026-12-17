@@ -75,7 +75,7 @@ nav a:hover{color:var(--ink)}
 /* ===== Hero ===== */
 .hero{padding:72px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
-.hero h1{font-size:clamp(2.75rem,6vw,4.75rem);letter-spacing:-.025em;line-height:1.02}
+.hero h1{font-size:clamp(2.5rem,4.2vw,3.625rem);letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
 .hero .lede{font-size:clamp(1.2rem,1.6vw,1.375rem);line-height:1.5;max-width:38ch;margin:28px 0 0}
 .hero .since{color:var(--ink);margin:16px 0 0;font-size:1.05rem}
 .lately{margin:28px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--spot);max-width:44ch}
@@ -233,6 +233,21 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
   .exercise{padding:16px}
   .c64 .crt{padding:20px}
 }
+/* Training ledger: a record of where Jonathan has taught adults */
+.ledger{width:100%;border-collapse:collapse;margin-top:8px}
+.ledger caption{text-align:left;font:500 .85rem var(--mono);color:var(--muted);padding:0 0 12px}
+.ledger th{font:500 .8rem var(--mono);color:var(--muted);text-align:left;padding:0 24px 10px 0;border-bottom:1px solid var(--rule-strong)}
+.ledger td{padding:20px 24px 20px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:1.05rem;line-height:1.5}
+.ledger td:first-child{font-weight:600;width:30%}
+.ledger td:first-child span{display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:2px}
+.ledger td.scale{font:400 .9rem/1.6 var(--mono);color:var(--ink);width:18%;font-variant-numeric:tabular-nums}
+.ledger th:last-child,.ledger td:last-child{padding-right:0}
+@media (max-width:720px){
+  .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ledger tr{display:block;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .ledger td{display:block;width:auto !important;padding:0;border:0}
+  .ledger td + td{margin-top:6px}
+}
 /* Short laptop screens: keep "See the work" above the fold */
 @media (min-width:900px) and (max-height:800px){.hero{padding-top:40px}.hero .wrap{align-items:start}.hero h1{margin-top:32px}.hero .lede{margin-top:20px}.lately{margin-top:20px}.actions-row{margin-top:24px}}
 </style>
@@ -245,6 +260,7 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
+        <li><a href="#training">Training</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#credentials">Credentials</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -258,8 +274,8 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Still reading the manual.</h1>
-        <p class="lede">I design training that helps adults learn technical skills, and I build tools, some powered by AI, that take busywork off people’s plates.</p>
+        <h1>I turn the manual into something people actually use.</h1>
+        <p class="lede">I help educators and teams put AI to work. I teach it in plain language and build tools that save real time.</p>
         <p class="since">Nine years teaching. Six in bank operations. My tools have cut a 5-minute task to 30 seconds and grading time by up to 85%.</p>
         <div class="lately">
           <span class="lately-label">Lately</span>
@@ -347,6 +363,31 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
       </article>
 
       <ol class="entries">
+
+        <!-- PRACTICE: AI IN DAILY WORK -->
+        <li><details class="entry" id="ai-daily" data-track="build">
+          <summary>
+            <div>
+              <h3>AI in my daily work</h3>
+              <p class="kind">Practice, AI-assisted workflows</p>
+              <p class="one">I use AI every day for planning, curriculum mapping, research and building classroom tools, and I check everything it produces before it reaches students or colleagues.</p>
+            </div>
+            <div class="result"><b>2 h → 30 min</b><span>daily planning</span></div>
+            <span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Teachers lose hours each week to planning, mapping standards and building materials by hand, time that could go to students.</p></div>
+            <div><h4>Result</h4><p>Daily planning went from about two hours to about thirty minutes. The same habits let me take on curriculum projects and build tools alongside a full teaching load.</p></div>
+            <div class="wide"><h4>How I use it</h4>
+              <ul>
+                <li><strong>Planning.</strong> Lesson plans, daily reminders and materials, drafted with AI and edited by me.</li>
+                <li><strong>Curriculum.</strong> Standards unpacking, scope and sequence, and curriculum mapping, checked against the state standards.</li>
+                <li><strong>Building.</strong> Classroom games for Scratch and the CodeX device (Python), browser extensions, websites and apps, built with AI-assisted coding.</li>
+                <li><strong>Teaching others.</strong> I show colleagues how to use AI tools well when they ask, and I’ve led PD on AI adoption for teachers.</li>
+              </ul></div>
+            <div class="wide"><h4>Tools and skills</h4><p>AI assistants for planning, research and writing, prompt design, AI-assisted coding, reviewing AI output for accuracy and fit.</p></div>
+          </div>
+        </details></li>
 
         <!-- TOOL: MARKET DATA PIPELINE -->
         <li><details class="entry" id="market-pipeline" data-track="build">
@@ -488,6 +529,63 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
     </div>
   </section>
 
+  <!-- ===== TRAINING ===== -->
+  <section class="block" id="training">
+    <div class="wrap">
+      <h2>Training</h2>
+      <p class="intro">Wherever I’ve worked, I’ve ended up being the person who teaches the adults around me the new thing.</p>
+
+      <article class="feature" id="bank-rollout">
+        <div>
+          <h3>Teller training rollout</h3>
+          <p class="one">When a bank outsourced its core operations, my job in deposit operations moved to the front line. I built the training and taught every teller at all three branches to take it over.</p>
+        </div>
+
+        <aside class="live" aria-labelledby="bank-title">
+          <h4 id="bank-title">The rollout</h4>
+          <p class="day">Tellers went live and took the work over</p>
+          <table>
+            <tbody>
+              <tr><td>Tellers trained</td><td>~25</td></tr>
+              <tr><td>Branches</td><td>3</td></tr>
+              <tr><td>Initial training</td><td>2 weeks</td></tr>
+              <tr><td>Follow-up support</td><td>2 months</td></tr>
+            </tbody>
+          </table>
+          <p class="note">I stayed on as the go-to contact until branch leaders could answer the questions themselves, then phased myself out.</p>
+        </aside>
+
+        <details class="item" id="bank-rollout-case">
+          <summary><span class="toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Teller training rollout case study</span></summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>When the bank outsourced much of its in-house work, management moved deposit operations, my full-time job, to the tellers at three branches. They had to learn a back-office process quickly while still serving customers at the counter.</p></div>
+            <div><h4>Result</h4><p>The tellers went live and took the work over. Questions tapered off as branch leaders learned to answer them, and I phased myself out, which is what good training is supposed to do.</p></div>
+            <div class="wide"><h4>What I did</h4>
+              <ul>
+                <li><strong>Built the curriculum.</strong> Turned my own daily process into a short course for tellers.</li>
+                <li><strong>Trained every teller myself.</strong> About 25 people across three branches in two weeks, through live sessions and side-by-side shadowing.</li>
+                <li><strong>Supported the change.</strong> Checked in with tellers and stayed their phone contact for troubleshooting for two months.</li>
+                <li><strong>Handed it off.</strong> Answered questions until branch leaders were comfortable handling them, then stepped back.</li>
+              </ul></div>
+            <div class="wide"><h4>Skills</h4><p>Training design, adult learning, change management, job shadowing, stakeholder support.</p></div>
+          </div>
+        </details>
+      </article>
+
+      <table class="ledger">
+        <caption>More places I’ve taught adults</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Who and how many</th><th scope="col">What I did</th></tr></thead>
+        <tbody>
+          <tr><td>Teacher professional development<span>International school, three campuses in Taiwan</span></td><td class="scale">10–20 teachers<br>3 sessions</td><td>Led and co-led PD on AI adoption, AI tools and microlearning strategies.</td></tr>
+          <tr><td>Public speaking workshops<span>Improv-based, open to the public</span></td><td class="scale">~10 workshops</td><td>Co-facilitated workshops for business and community leaders on speaking with confidence and thinking on their feet.</td></tr>
+          <tr><td>Adult learning programs<span>Community organization</span></td><td class="scale">Adult groups<br>and their leaders</td><td>Ran adult learning programs and meetings, and recruited and coached new group leaders.</td></tr>
+          <tr><td>School technology support<span>Small private school</span></td><td class="scale">School staff</td><td>Was the go-to for staff tech help, kept the computer lab updated and running, and introduced new tools to colleagues.</td></tr>
+          <tr><td>Everyday AI coaching</td><td class="scale">Colleagues,<br>on request</td><td>Show coworkers how to use AI tools well for their own work.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- ===== ABOUT ===== -->
   <section class="block" id="about">
     <div class="wrap about">
@@ -495,7 +593,7 @@ footer .wrap{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--rul
         <h2>About</h2>
         <p class="big">I learned to program on my dad’s Commodore 64 by working through the instruction manual, one page at a time. I’ve been learning that way ever since.</p>
         <p>When something new comes along, I like to dig in, figure it out, and then help the people around me feel at home with it too. I’ve taught for nine years, first English and now computer science, and spent six years in banking operations before that.</p>
-        <p>That’s the work I want to keep doing: designing training, building tools, and helping people use technology well.</p>
+        <p>That’s the work I want to do next: helping educators and teams adopt AI well, by designing the training and building the tools that make it stick.</p>
       </div>
       <figure class="c64">
         <div class="crt" aria-hidden="true">    **** COMMODORE 64 BASIC V2 ****
@@ -547,7 +645,7 @@ READY.
     <div class="wrap contact">
       <div>
         <h2 style="font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.02em">Contact</h2>
-        <p>Open to roles in technical training, instructional design, implementation, and educational technology.</p>
+        <p>Open to roles in AI for education, educational technology, corporate training, instructional design, and AI adoption.</p>
       </div>
       <div>
         <a class="email" href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a>
